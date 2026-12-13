@@ -4,7 +4,7 @@ const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll
 const N=i=>d.nodes[i],T=i=>N(i).meta.data.text,E=i=>esc(T(i)||'（空白）'),kids=i=>N(i).kids,tree=i=>[i,...kids(i).flatMap(tree)]
 const colors=['#527be5','#129e84','#e68a32','#8860dc','#dd608d','#299ec4'],bg=['#e9f1ff','#def8f0','#fff0de','#f0eaff','#ffeaf2','#e2f6fc'],symbols=['Target','Lightbulb','Brain','NotebookPen','Timer','Repeat']
 let selected=null,outline=false,x=0,y=0,z=1,pos={},bounds,timer
-const mobile=()=>innerWidth<=900
+const mobile=()=>matchMedia('(max-width:900px),(max-height:540px) and (pointer:coarse)').matches
 function notice(msg){toast.hidden=false;toast.textContent=msg;clearTimeout(timer);timer=setTimeout(()=>toast.hidden=true,2700)}
 function toggle(){document.body.classList.toggle('hide');if(!mobile())fit()}
 function openMap(j){
@@ -58,14 +58,14 @@ function transform(){world.style.transform='translate('+x+'px,'+y+'px) scale('+z
 function fit(initial=false){
  if(outline)return
  let {a,b,h}=bounds
- z=Math.min(1.16,(stage.clientWidth-30)/(b-a),(stage.clientHeight-155)/(2*h))
- if(mobile()&&initial)z=Math.max(.87,z)
- z=Math.max(.003,z);x=stage.clientWidth/2-z*(a+b)/2;y=stage.clientHeight/2;transform()
+ z=Math.min(1.16,(stage.clientWidth-30)/(b-a),(stage.clientHeight-(isWide()?58:155))/(2*h))
+ if(mobile()&&initial&&!isWide())z=Math.max(.87,z)
+ z=Math.max(.003,z);x=stage.clientWidth/2-z*(a+b)/2;y=stage.clientHeight/2-(isWide()?21:0);transform()
 }
 function scaleBy(f,X=stage.clientWidth/2,Y=stage.clientHeight/2){let v=Math.min(3,Math.max(.003,z*f));x=X+(x-X)*v/z;y=Y+(y-Y)*v/z;z=v;transform()}
 stage.onwheel=e=>{if(outline)return;e.preventDefault();let r=stage.getBoundingClientRect();scaleBy(Math.exp(-e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top)}
 let pts=new Map(),moved=false
-function point(){let [p,q=p]=pts.values(),r=stage.getBoundingClientRect();return [(p.clientX+q.clientX)/2-r.left,(p.clientY+q.clientY)/2-r.top,Math.hypot(p.clientX-q.clientX,p.clientY-q.clientY)]}
+function point(){let [p,q=p]=pts.values(),r=stage.getBoundingClientRect();let X=(p.clientX+q.clientX)/2-r.left,Y=(p.clientY+q.clientY)/2-r.top;return [...(rotated()?[Y,r.width-X]:[X,Y]),Math.hypot(p.clientX-q.clientX,p.clientY-q.clientY)]}
 stage.onpointerdown=e=>{if(outline)return;if(!pts.size)moved=false;pts.set(e.pointerId,e);e.target.setPointerCapture(e.pointerId)}
 stage.onpointermove=e=>{if(!pts.has(e.pointerId))return;let [u,v,l]=point();pts.set(e.pointerId,e);let [U,V,L]=point();if(l||Math.abs(U-u)+Math.abs(V-v)>1)moved=true;x+=U-u;y+=V-v;scaleBy(l?L/l:1,U,V)}
 stage.onpointerup=stage.onpointercancel=e=>pts.delete(e.pointerId)
@@ -75,7 +75,7 @@ function locate(i){
  for(let p=N(i).parent;p!==null;p=N(p).parent)d.closed=d.closed.filter(j=>j!==p)
  draw()
  if(outline)document.getElementById('n'+i).scrollIntoView({block:'center'})
- else {z=Math.max(.9,z);x=(stage.clientWidth-(mobile()?0:340))/2-pos[i].X*z;y=stage.clientHeight*(mobile()?.23:.5)-pos[i].Y*z;transform()}
+ else {z=Math.max(.9,z);x=(stage.clientWidth-(mobile()&&!isWide()?0:Math.min(320,stage.clientWidth*.52)))/2-pos[i].X*z;y=stage.clientHeight*(mobile()&&!isWide()?.23:.5)-pos[i].Y*z;transform()}
  edit(i)
 }
 function closePanel(){document.querySelector('.selected')?.classList.remove('selected');selected=null;panel.hidden=true}
@@ -154,6 +154,21 @@ function card(){
  modal('主动回忆 · '+(index+1)+' / '+queue.length,'<progress value="'+index+'" max="'+queue.length+'"></progress><p>'+E(p)+'</p><h3>第 '+(kids(p).indexOf(i)+1)+' 个子知识点是什么？</h3><p></p><button class=primary onclick="this.hidden=true;answer.hidden=false">显示答案</button><div hidden id=answer><p>'+E(i)+'</p><div class=row><button class=danger onclick="rate(1)">再复习</button><button class=border onclick="rate(2)">模糊</button><button class=primary onclick="rate(3)">已掌握</button></div></div>')
 }
 function rate(v){d.scores[queue[index++]]=v;save();stats();card()}
-onresize=()=>fit(true)
+function rotated(){return document.body.classList.contains('rotated')}
+function isWide(){return document.body.classList.contains('wide')}
+function screenLayout(){
+ if(innerWidth>innerHeight&&!document.activeElement.matches('textarea,input'))document.body.classList.remove('rotated')
+ document.body.classList.toggle('wide',mobile()&&(rotated()||innerWidth>innerHeight))
+ rotateView.lastElementChild.textContent=rotated()?'退出横屏':'横屏'
+ pts.clear()
+ if(d)fit(true)
+}
+function switchView(){
+ document.body.classList.toggle('rotated')
+ screenLayout()
+}
+onresize=screenLayout
+screenLayout()
 boot()
+
 

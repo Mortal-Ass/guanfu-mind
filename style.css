@@ -3,5 +3,30 @@ main{position:relative;flex:1;min-width:0}header{height:69px;padding:0 22px;bord
 #stage{position:absolute;inset:69px 0 0;overflow:hidden;touch-action:none;background:radial-gradient(#dfe1ee .85px,transparent 1px) 0 0/19px 19px,#fafbfe;cursor:grab;user-select:none}#world{transform-origin:0 0;width:0;height:0}#world>svg{position:absolute;overflow:visible;pointer-events:none}.float{position:absolute;padding:4px;gap:2px;box-shadow:0 3px 12px #30305009}#tabs{top:89px;left:22px}#find{right:22px;top:89px;padding:10px 12px;color:#9295aa}input{width:145px;outline:none;padding-left:7px}kbd{border:1px solid #eee;padding:0 6px;border-radius:5px}#results{position:absolute;top:48px;right:0;background:white;width:280px;max-height:55vh;overflow:auto;box-shadow:0 6px 25px #29265618;border-radius:10px;color:#333}#zoom{right:22px;bottom:22px}#pct{width:55px}#count{position:absolute;bottom:30px;left:24px}
 .node{position:absolute;background:white;border:1px solid #e0e2ed;box-shadow:0 2px 5px #23204b08;padding:0 13px;height:40px;border-radius:10px;font-size:15px}.branch{background:var(--bg);color:var(--c);border-color:color-mix(in srgb,var(--c) 27%,white);font-size:17px;font-weight:600;height:50px;border-radius:13px}.branch svg{width:21px;height:21px}.root{background:linear-gradient(115deg,#8064fa,#5843de)!important;color:white;font-size:21px;font-weight:bold;height:62px;box-shadow:0 6px 17px #6752e939;border:none;border-radius:16px}.node:hover,.selected{outline:2px solid var(--c,#7153ee);outline-offset:2px}.fold{position:absolute;background:white;border:1px solid var(--c);color:var(--c);width:20px;height:20px;padding:0;border-radius:50%}.outline#stage{background:white;overflow:auto;touch-action:auto;padding:83px 5% 60px;user-select:text;cursor:auto}.outline #world{width:auto;height:auto;transform:none!important}.item{padding:9px;cursor:pointer;overflow-wrap:anywhere;border-bottom:1px solid #eee}.item button{flex:none}
 #panel{position:absolute;right:14px;top:83px;width:330px;padding:18px;max-height:calc(100% - 100px);overflow:auto;box-shadow:0 10px 40px #25245019}textarea,select{width:100%;padding:10px;margin:12px 0}textarea{resize:vertical;min-height:130px}dialog{width:min(460px,94%);color:inherit;border:none;border-radius:19px;padding:25px;overflow-wrap:anywhere}dialog::backdrop{background:#23204255}h3{font-size:19px;margin:0}p{white-space:pre-wrap;overflow-wrap:anywhere}.danger{color:#db495a}output{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#27263e;color:white;border-radius:12px;padding:12px 18px;z-index:10}body.hide aside{display:none}
-@media(max-width:900px){aside{display:none;position:absolute;height:100%}body.hide aside{display:flex}body.hide #shade{position:absolute;inset:0;background:#23204255;z-index:5}header{padding:0 7px;gap:0}header button{padding:8px}header span,#saved,kbd{display:none}header .primary{padding:8px;font-size:13px}#tabs{left:9px}#tabs button{padding:8px;font-size:13px}#find{right:9px}input{width:85px;font-size:13px}#zoom{bottom:14px;right:10px}#count{left:12px}#panel{top:auto;bottom:0;width:100%;right:0;max-height:60%;border-radius:18px 18px 0 0}textarea{font-size:16px}.fold{width:26px;height:26px;margin:-3px}}
+@media(max-width:900px),(max-height:540px) and (pointer:coarse){aside{display:none;position:absolute;height:100%}body.hide aside{display:flex}body.hide #shade{position:absolute;inset:0;background:#23204255;z-index:5}header{padding:0 7px;gap:0}header button{padding:8px}header span,#saved,kbd{display:none}header .primary{padding:8px;font-size:13px}#tabs{left:9px}#tabs button{padding:8px;font-size:13px}#find{right:9px}input{width:85px;font-size:13px}#zoom{bottom:14px;right:10px}#count{left:12px}#panel{top:auto;bottom:0;width:100%;right:0;max-height:60%;border-radius:18px 18px 0 0}textarea{font-size:16px}.fold{width:26px;height:26px;margin:-3px}}
 [hidden]{display:none!important}
+
+#rotateView{display:none;left:10px;bottom:14px;padding:10px 13px;color:#5743cc}
+@media(max-width:900px),(max-height:540px) and (pointer:coarse){
+ #count{display:none}
+ body:not(.wide) #rotateView,body.rotated #rotateView{display:flex}
+ aside{overflow:auto}nav{min-height:120px}aside>*{flex-shrink:0}
+}
+body.rotated{width:100dvh;height:100vw;transform-origin:0 0;transform:translateX(100vw) rotate(90deg)}
+body.rotated dialog{position:fixed;inset:50% auto auto 50%;margin:0;width:min(460px,92dvh);max-width:92dvh;max-height:92vw;transform:translate(-50%,-50%) rotate(90deg)}
+.wide header{height:52px;padding-right:10px}
+.wide #stage{top:52px}
+.wide #titleText,.wide header .space{display:none}
+.wide header button[title=导入]{margin-left:auto}
+.wide #tabs{top:4px;left:50px;border:none;box-shadow:none;padding:2px}
+.wide #find{top:5px;right:195px;padding:8px}
+.wide #panel{width:min(320px,52%);top:52px;right:0;bottom:0;max-height:none;border-radius:0}
+.wide #panel textarea{min-height:70px;height:75px}
+.wide #zoom,.wide #rotateView{bottom:6px}
+.wide #stage.outline{padding:5px 4% 60px}
+.wide #results{max-height:65vh;right:-60px}
+@media(max-width:570px) and (orientation:landscape),(max-height:570px) and (orientation:portrait){
+ .wide #tabs button{font-size:0;gap:0}
+ .wide #find{right:182px}
+ .wide #find input{width:60px}
+}
