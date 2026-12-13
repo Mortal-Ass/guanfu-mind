@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>知序 Mind</title><link rel=stylesheet href=style.css>
+<body><aside><h2><i data-i=Layers></i>知序 Mind</h2>
+<button class="new" onclick="create()"> <i data-i=Plus></i>新建导图</button>
+<label>我的导图</label><nav id=library></nav><div id=stat></div>
+<button onclick="backup()"><i data-i=Database></i>备份与恢复</button><button onclick="help()"><i data-i=CircleHelp></i>使用指南</button></aside>
+<div id=shade onclick="toggle()"></div><main>
+<header><button onclick="toggle()" title="知识库"><i data-i=PanelLeft></i></button><strong id=titleText></strong><small id=saved></small><div class=space></div>
+<button onclick="pick()" title=导入><i data-i=Upload></i><span>导入</span></button><button onclick="download()" title=导出><i data-i=Download></i><span>导出</span></button>
+<button class=primary onclick="review(0)"><i data-i=GraduationCap></i>开始复习</button></header>
+<section id=stage><div id=world></div></section>
+<div id=tabs class=float><button onclick="mode(false)"><i data-i=Network></i>思维导图</button><button onclick="mode(true)"><i data-i=List></i>大纲</button></div>
+<div id=find class=float><i data-i=Search></i><input id=query placeholder="搜索知识点" autocomplete=off><kbd>/</kbd><div id=results></div></div>
+<div id=zoom class=float><button title=缩小 onclick="scaleBy(.85)">−</button><button id=pct onclick="scaleBy(1/z)"></button><button title=放大 onclick="scaleBy(1.18)">＋</button><button title=适应屏幕 onclick="fit()"><i data-i=Scan></i></button></div>
+<small id=count></small><div id=panel hidden></div></main>
+<dialog id=box></dialog><input hidden type=file id=file accept=".json,.km,application/json"><output hidden id=toast></output>
+<script src=icons.js></script><script src=model.js></script><script src=app.js></script>
