@@ -97,7 +97,7 @@ function removeNode(){
  let i=selected,ids=tree(i)
  if(!i||!confirm('确认删除此知识点及其子树（共 '+ids.length+' 个节点）？'))return
  let p=N(i).parent;N(p).kids=kids(p).filter(j=>j!==i)
- ids.forEach(j=>{d.nodes[j]=null;delete d.scores[j]});closePanel();save();draw()
+ if(d.run && ids.some(j=>d.run.ids.includes(j)))delete d.run;ids.forEach(j=>{d.nodes[j]=null;delete d.scores[j]});closePanel();save();draw()
 }
 query.oninput=()=>{
  let q=query.value.trim().toLowerCase()
@@ -130,30 +130,6 @@ function dropMap(){
  docs=docs.filter(m=>m!==d);if(!docs.length){docs.push(sample('未命名'));tx.objectStore('maps').put(docs[0])}
  tx.onabort=()=>notice('删除未保存');box.close();openMap(0)
 }
-let imported
-function pick(){box.close();file.value='';file.click()}
-file.onchange=async()=>{
- try{
- let r=JSON.parse((await file.files[0].text()).replace(/^\uFEFF/,''))
- imported=r.zhixu===1&&Array.isArray(r.maps)?r.maps.map(({raw,grades})=>{let m=parse(raw);if(!Array.isArray(grades)||grades.length!==m.nodes.length)throw Error('复习记录不完整');grades.forEach((v,i)=>{if(i&&[1,2,3].includes(v))m.scores[i]=v});return m}):[parse(r)]
- if(!imported.length)throw Error('备份为空')
- modal('导入预览',imported.map(m=>'<p><b>'+esc(m.nodes[0].meta.data.text)+'</b><br>'+m.nodes.length+' 个节点 · '+(1+Math.max(...m.nodes.map(n=>n.depth)))+' 层<br>'+m.nodes[0].kids.slice(0,6).map(i=>esc(m.nodes[i].meta.data.text)).join(' / ')+'</p>').join('')+'<button class=primary onclick="acceptMaps()">确认导入</button>')
- }catch(e){modal('导入失败','<p>请选择 UTF-8 编码的 KityMinder JSON 或知序备份。'+esc(e.message)+'</p>')}
-}
-function acceptMaps(){docs.unshift(...imported);save(imported);openMap(0);box.close();notice('已导入 '+imported.length+' 份导图')}
-let queue,index,scope
-function review(i){
- scope=i
- modal('主动回忆','<p>根据上级主题和顺序，尝试回忆对应知识点。</p><select id=range>'+tree(0).filter(j=>!j||j===i||kids(j).length).map(j=>'<option value="'+j+'" '+(j===i?'selected':'')+'>'+(!j?'整张导图 · ':'　'.repeat(Math.min(6,N(j).depth)))+E(j)+'</option>').join('')+'</select><div class=row><button class=primary onclick="startReview(+range.value,false)">全部复习</button><button class=border onclick="startReview(+range.value,true)">仅未掌握</button></div>')
-}
-function startReview(i,weak){scope=i;queue=tree(i).filter(j=>j&&(!weak||d.scores[j]!==3));index=0;card()}
-function card(){
- let i=queue[index]
- if(!i){modal('本轮结束','<p>已复习 '+index+' 项，范围内还有 '+tree(scope).filter(j=>j&&d.scores[j]!==3).length+' 项未掌握。</p><button onclick="review(scope)">重新选择范围</button><button class=primary onclick="box.close()">完成</button>');return}
- let p=N(i).parent
- modal('主动回忆 · '+(index+1)+' / '+queue.length,'<progress value="'+index+'" max="'+queue.length+'"></progress><p>'+E(p)+'</p><h3>第 '+(kids(p).indexOf(i)+1)+' 个子知识点是什么？</h3><p></p><button class=primary onclick="this.hidden=true;answer.hidden=false">显示答案</button><div hidden id=answer><p>'+E(i)+'</p><div class=row><button class=danger onclick="rate(1)">再复习</button><button class=border onclick="rate(2)">模糊</button><button class=primary onclick="rate(3)">已掌握</button></div></div>')
-}
-function rate(v){d.scores[queue[index++]]=v;save();stats();card()}
 function rotated(){return document.body.classList.contains('rotated')}
 function isWide(){return document.body.classList.contains('wide')}
 function screenLayout(){
@@ -170,5 +146,6 @@ function switchView(){
 onresize=screenLayout
 screenLayout()
 boot()
+
 
 

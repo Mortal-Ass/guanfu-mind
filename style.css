@@ -30,3 +30,11 @@ body.rotated dialog{position:fixed;inset:50% auto auto 50%;margin:0;width:min(46
  .wide #find{right:182px}
  .wide #find input{width:60px}
 }
+dialog{padding:20px;max-height:90dvh}dialog h4{margin:17px 0 4px}dialog select{margin:5px 0;min-width:0}#limitCount{width:110px;flex:none}
+.full{width:100%;margin:10px 0}.choice{display:flex;gap:12px;margin:0;padding:14px 0;border-top:1px solid #eee;color:#242643;font-size:14px;cursor:pointer}.choice div{min-width:0}dialog input[type=checkbox]{width:19px;height:19px;accent-color:#6854e9;flex:none}dialog label{font-size:14px;color:inherit}
+.actions{position:sticky;bottom:-20px;display:flex;justify-content:space-between;align-items:center;background:white;padding:12px 0;gap:4px;border-top:1px solid #eee}button:disabled{opacity:.45;cursor:default}
+.breakdown{display:grid;grid-template-columns:repeat(4,1fr);background:#f6f6fc;padding:12px 0;text-align:center;border-radius:14px;font-size:13px;margin:10px 0}.breakdown b{display:block;font-size:20px;color:#6552db}.breakdown div:last-child b{color:#12866d}
+summary{cursor:pointer;color:#6254cd;padding:7px 0}.chapter{width:100%;justify-content:space-between}.chapter progress{width:25%;margin:0}.chapter span{flex:1;text-align:left}
+.prompt{padding:16px;background:#f4f2ff;border-radius:14px;margin-top:12px;white-space:pre-wrap}.prompt p{margin:8px 0}.muted{color:#666c84;font-size:13px}
+#recall{min-height:78px}#answer{margin-top:14px}#answer p{font-size:16px;line-height:1.8}
+@media(max-width:380px){dialog{padding:14px}.actions{bottom:-14px}.actions button{padding:9px}}
